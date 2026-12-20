@@ -1,0 +1,65 @@
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    image: artem-clava-backend:1.0.0
+    container_name: artem-clava-backend
+    restart: unless-stopped
+    ports:
+      - "${BACKEND_PORT:-8080}:8080"
+    environment:
+      PORT: 8080
+      # Embedded H2 database stored inside the persistent Docker volume (/app/data)
+      SPRING_DATASOURCE_URL: jdbc:h2:file:/app/data/artemclava;DB_CLOSE_DELAY=-1;AUTO_SERVER=TRUE
+      H2_CONSOLE_ALLOW_OTHERS: "true"
+      CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-http://localhost:5173,http://127.0.0.1:5173}
+      QUOTES_RATE_LIMIT_PER_HOUR: ${QUOTES_RATE_LIMIT_PER_HOUR:-10}
+      MAIL_ENABLED: ${MAIL_ENABLED:-false}
+      CONTACT_MAIL_RECIPIENT: ${CONTACT_MAIL_RECIPIENT:-artemclava0106@gmail.com}
+      MAIL_HOST: ${MAIL_HOST:-smtp.gmail.com}
+      MAIL_PORT: ${MAIL_PORT:-587}
+      MAIL_USERNAME: ${MAIL_USERNAME:-}
+      MAIL_PASSWORD: ${MAIL_PASSWORD:-}
+      MAIL_FROM: ${MAIL_FROM:-}
+    volumes:
+      - artem_clava_h2_data:/app/data
+    networks:
+      - artem-clava-network
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8080/api/health/ >/dev/null || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 25s
+
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        VITE_API_BASE_URL: ${VITE_API_BASE_URL:-}
+    image: artem-clava-frontend:1.0.0
+    container_name: artem-clava-frontend
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "${FRONTEND_PORT:-5173}:80"
+    networks:
+      - artem-clava-network
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1/ >/dev/null || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+volumes:
+  artem_clava_h2_data:
+    driver: local
+
+networks:
+  artem-clava-network:
+    driver: bridge

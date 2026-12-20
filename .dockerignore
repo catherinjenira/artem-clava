@@ -1,0 +1,13 @@
+.git
+.github
+.vscode
+node_modules
+dist
+.env
+.env.*
+!.env.example
+*.log
+npm-debug.log*
+backend/target
+backend/data
+backend/.env
