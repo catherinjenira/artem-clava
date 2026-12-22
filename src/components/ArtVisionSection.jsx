@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ARTVISION_CATEGORIES, ARTVISION_COLLECTION } from "../data/artemData";
 import { deleteMyArtwork, fetchMyArtworks, saveMyArtwork, submitQuote } from "../lib/api";
+import Footer from "./Footer";
 
 const ARTVISION_MAX_BYTES = 5 * 1024 * 1024;
 const ARTVISION_ALLOWED_TYPES = new Set(["image/jpeg", "image/jpg", "image/png", "image/webp"]);
@@ -12,7 +13,7 @@ function formatBytes(bytes) {
   return `${Math.max(1, Math.round(bytes / 1024))} KB`;
 }
 
-export default function ArtVisionSection({ isActive }) {
+export default function ArtVisionSection({ isActive, onNavigate }) {
   const sectionRef = useRef(null);
   const canvasWrapRef = useRef(null);
   const canvasRef = useRef(null);
@@ -180,13 +181,13 @@ export default function ArtVisionSection({ isActive }) {
         const dh = rh * scaleContain;
         const dx = (cw - dw) / 2;
         const dy = (ch - dh) / 2;
-        ctx.fillStyle = "#0B0B0B";
+        ctx.fillStyle = "#efe5d2";
         ctx.fillRect(0, 0, cw, ch);
         ctx.drawImage(st.roomImg, dx, dy, dw, dh);
       } else {
         const grad = ctx.createLinearGradient(0, 0, 0, ch);
-        grad.addColorStop(0, "#1A1916");
-        grad.addColorStop(1, "#0B0B0B");
+        grad.addColorStop(0, "#faf3e6");
+        grad.addColorStop(1, "#ede1ca");
         ctx.fillStyle = grad;
         ctx.fillRect(0, 0, cw, ch);
       }
@@ -247,7 +248,7 @@ export default function ArtVisionSection({ isActive }) {
             ctx.arc(0, -geom.drawH / 2 - 24, 6.5, 0, Math.PI * 2);
             ctx.fillStyle = "#C9A24A";
             ctx.fill();
-            ctx.strokeStyle = "#0B0B0B";
+            ctx.strokeStyle = "#1a4434";
             ctx.lineWidth = 1.5;
             ctx.stroke();
           }
@@ -1709,6 +1710,8 @@ export default function ArtVisionSection({ isActive }) {
             </div>
           </div>
         </div>
+
+        <Footer onNavigate={onNavigate} />
       </section>
 
       {/* Preview Before Upload Modal */}

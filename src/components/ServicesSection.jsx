@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { CLIENTS_LIST, PROCESS_STEPS, SERVICES_LIST } from "../data/artemData";
+import { CLIENT_LOGOS, PROCESS_STEPS, SERVICES_LIST } from "../data/artemData";
+import Footer from "./Footer";
 
 const DISCIPLINE_APPLICATIONS = [
   "Living Rooms · Double-Height Walls · Boutique Foyers · Heritage Homes",
@@ -10,12 +11,43 @@ const DISCIPLINE_APPLICATIONS = [
   "Turnkey Concept Curation · Hospitality Ventures · Bespoke Interior Suites"
 ];
 
-export default function ServicesSection({ isActive }) {
+function ClientLogoBadge({ client }) {
+  const [failed, setFailed] = useState(false);
+  const showImg = client.logo && !failed;
+  return (
+    <span className={`client-logo-crest${showImg ? " client-logo-crest--img" : ""}`} aria-hidden="true">
+      {showImg ? (
+        <img
+          src={client.logo}
+          alt=""
+          loading="lazy"
+          decoding="async"
+          onError={() => setFailed(true)}
+        />
+      ) : (
+        client.monogram
+      )}
+    </span>
+  );
+}
+
+export default function ServicesSection({ isActive, onNavigate }) {
   const stageRef = useRef(null);
   const resumeTimerRef = useRef(null);
   const [baPos, setBaPos] = useState(58);
   const [modeLabel, setModeLabel] = useState("Mode: Auto Reveal");
   const [activeDiscipline, setActiveDiscipline] = useState(0);
+  const [disciplinePaused, setDisciplinePaused] = useState(false);
+
+  // Auto-cycle Artistic Disciplines every 1.8s while Services page is active
+  useEffect(() => {
+    if (!isActive || disciplinePaused) return undefined;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
+    const id = window.setInterval(() => {
+      setActiveDiscipline((prev) => (prev + 1) % SERVICES_LIST.length);
+    }, 1800);
+    return () => window.clearInterval(id);
+  }, [isActive, disciplinePaused]);
 
   const stateRef = useRef({
     auto: !window.matchMedia("(prefers-reduced-motion: reduce)").matches,
@@ -179,8 +211,15 @@ export default function ServicesSection({ isActive }) {
           </div>
         </div>
 
-        {/* Architectural Disciplines Index + Spotlight (Zero Box-Soup) */}
-        <div className="craft-disciplines" data-reveal>
+        {/* Architectural Disciplines Index + Spotlight (Auto-Cycling) */}
+        <div
+          className={`craft-disciplines${disciplinePaused ? " is-paused" : ""}`}
+          data-reveal
+          onMouseEnter={() => setDisciplinePaused(true)}
+          onMouseLeave={() => setDisciplinePaused(false)}
+          onFocus={() => setDisciplinePaused(true)}
+          onBlur={() => setDisciplinePaused(false)}
+        >
           <div className="craft-index-list" role="tablist" aria-label="Artem Clava Artistic Disciplines">
             <div className="section-label" style={{ marginBottom: "8px" }}>
               Artistic Disciplines
@@ -200,11 +239,14 @@ export default function ServicesSection({ isActive }) {
                 <span className="craft-index-arrow" aria-hidden="true">
                   →
                 </span>
+                {activeDiscipline === idx && !disciplinePaused && isActive && (
+                  <span key={`bar-${idx}`} className="craft-index-progress" aria-hidden="true" />
+                )}
               </button>
             ))}
           </div>
 
-          <div className="craft-spotlight" role="tabpanel">
+          <div key={activeDiscipline} className="craft-spotlight craft-spotlight--animate" role="tabpanel">
             <div className="craft-spotlight-num">0{activeDiscipline + 1}</div>
             <h3>{currentService.title}</h3>
             <p className="craft-spotlight-desc">{currentService.desc}</p>
@@ -231,23 +273,35 @@ export default function ServicesSection({ isActive }) {
           </div>
         </div>
 
-        {/* Clients & Partners Credit Roll */}
-        <div className="clients-marquee" data-reveal aria-label="Clients and partners">
+        {/* Clients & Partners Logo Marquee */}
+        <div className="clients-marquee clients-marquee--logos" data-reveal aria-label="Clients and partners">
           <span className="clients-marquee-label">Clients &amp; Partners</span>
           <div className="clients-track-wrap">
-            <div className="clients-track">
-              {CLIENTS_LIST.map((c) => (
-                <span key={c}>{c}</span>
+            <div className="clients-track clients-track--logos">
+              {CLIENT_LOGOS.map((client) => (
+                <div className="client-logo-card" key={client.name}>
+                  <ClientLogoBadge client={client} />
+                  <div className="client-logo-meta">
+                    <strong>{client.name}</strong>
+                    <small>{client.category}</small>
+                  </div>
+                </div>
               ))}
-              {CLIENTS_LIST.map((c) => (
-                <span key={`dup-${c}`} aria-hidden="true">
-                  {c}
-                </span>
+              {CLIENT_LOGOS.map((client) => (
+                <div className="client-logo-card" key={`dup-${client.name}`} aria-hidden="true">
+                  <ClientLogoBadge client={client} />
+                  <div className="client-logo-meta">
+                    <strong>{client.name}</strong>
+                    <small>{client.category}</small>
+                  </div>
+                </div>
               ))}
             </div>
           </div>
         </div>
       </div>
+
+      <Footer onNavigate={onNavigate} />
     </section>
   );
 }

@@ -7,6 +7,33 @@ export const SECTION_LINKS = [
   { id: "contact", label: "Contact" }
 ];
 
+export const FOOTER_EXPLORE_LINKS = [
+  { label: "Home", page: "stage" },
+  { label: "About", page: "philosophy" },
+  { label: "Services", page: "craft" },
+  { label: "Our Work", page: "art" },
+  { label: "ArtVision", page: "artvision" },
+  { label: "Contact", page: "contact" }
+];
+
+export const FOOTER_SERVICE_LINKS = [
+  "Wall Murals",
+  "Custom Paintings",
+  "3D Artwork & Sculptures",
+  "Interior Design",
+  "Fiber Glass & GRC Murals",
+  "Large Canvas",
+  "Artistic Ventures",
+  "Facade & Glass Murals"
+];
+
+export const FOOTER_SOCIAL_LINKS = [
+  { id: "instagram", label: "Instagram", href: "https://www.instagram.com/artem_clava.interiors/" },
+  { id: "facebook", label: "Facebook", href: "https://www.facebook.com/people/Artem-Clava-Chennai/61582548474853/" },
+  { id: "youtube", label: "YouTube", href: "https://www.youtube.com/@artemclava" },
+  { id: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/company/artem-calva/home/" }
+];
+
 export const HERO_METRICS = [
   { value: "5+", label: "Years Experience" },
   { value: "75+", label: "Mural Projects" },
@@ -31,19 +58,19 @@ export const ABOUT_PILLARS = [
 export const FOUNDERS = [
   {
     id: "gia",
-    bni: "✦ BNI Member",
+    bni: "BNI Member",
     name: "Gia Balan",
     role: "Founder & CEO",
     image: "./images/founder.webp",
     imagePos: "center 18%",
-    bio: "Creative lead & educator blending fine-art painting, mural storytelling, and bespoke interior curation.",
+    bio: "Creative lead blending fine-art painting, mural storytelling, and bespoke interior curation.",
     email: "giabalan@artemclava.in",
     phone: "+91 6383283731",
     telHref: "tel:+916383283731"
   },
   {
     id: "saran",
-    bni: "✦ BNI Member",
+    bni: "BNI Member",
     name: "Saran",
     role: "Co-Founder & COO",
     image: "./images/co-founder.webp",
@@ -104,7 +131,7 @@ export const PORTFOLIO_WORKS = [
     filter: "Wall Murals",
     categoryLabel: "Wall Murals & Wall Art",
     title: "Terracotta & Sage Living Mural",
-    src: "./images/design 8.jpg",
+    src: "./images/design 8.webp",
     alt: "Terracotta, ochre and sage botanical wall mural with monoline floral contours",
     desc: "Warm terracotta, ochre, and sage organic shapes layered with hand-drawn monoline botanical leaves for contemporary homes.",
     inRing: true
@@ -154,7 +181,7 @@ export const PORTFOLIO_WORKS = [
     filter: "Custom Paintings",
     categoryLabel: "Custom Paintings",
     title: "Chromatic Muse Stretched Canvas",
-    src: "./images/design 7.jpg",
+    src: "./images/design 7.webp",
     alt: "Oversized expressive contemporary portrait canvas in a gallery interior",
     desc: "Oversized hand-painted contemporary portrait canvas tailored to anchor quiet architectural galleries and living spaces.",
     inRing: true
@@ -174,7 +201,7 @@ export const PORTFOLIO_WORKS = [
     filter: "Custom Paintings",
     categoryLabel: "Custom Paintings",
     title: "Monochrome Expedition Canvas",
-    src: "./images/design 5.jpg",
+    src: "./images/design 5.webp",
     alt: "Monochrome textured painting of an off-road G-Wagon charging through mist",
     desc: "Bold monochromatic gallery painting capturing raw kinetic motion through expressive impasto brushwork and misty highlights.",
     inRing: false
@@ -184,7 +211,7 @@ export const PORTFOLIO_WORKS = [
     filter: "Commercial",
     categoryLabel: "Commercial",
     title: "Royal Peacock Courtyard Mural",
-    src: "./images/design 6.jpg",
+    src: "./images/design 6.webp",
     alt: "Royal peacock, lotus and swan mural painted on an outdoor container facade",
     desc: "Weather-resistant hand-painted container facade mural uniting vibrant plumage, lotus blooms, and bespoke brand emblem art.",
     inRing: false
@@ -194,7 +221,7 @@ export const PORTFOLIO_WORKS = [
     filter: "Interior Design",
     categoryLabel: "Interior Design",
     title: "Sacred Ganesha & Mandala Wall",
-    src: "./images/design 9.jpg",
+    src: "./images/design 9.webp",
     alt: "Intricate sepia Ganesha and sacred geometry mandala wall mural",
     desc: "Fine hand-drawn sepia linework radiating geometric mandalas around a serene Ganesha centerpiece for luxury interiors.",
     inRing: false
@@ -204,9 +231,239 @@ export const PORTFOLIO_WORKS = [
     filter: "Wall Murals",
     categoryLabel: "Wall Murals & Wall Art",
     title: "Tropical Hibiscus Courtyard Mural",
-    src: "./images/design 10.jpg",
+    src: "./images/design 10.webp",
     alt: "Vibrant tropical hibiscus and palm facade mural on a charcoal wall",
     desc: "Luminous scarlet and amber hibiscus blossoms against charcoal masonry and layered palms for bold architectural courtyards.",
+    inRing: false
+  },
+  {
+    id: "work-beast-fitness",
+    filter: "Commercial",
+    categoryLabel: "Commercial",
+    title: "Unleash the Beast Fitness Mural",
+    src: "./images/design 11.webp",
+    alt: "Bold orange and deep teal superhero-inspired fitness gym wall mural reading Beast In U",
+    desc: "High-energy hand-painted statement mural in fiery amber and teal designed to motivate commercial gyms and training studios.",
+    inRing: false
+  },
+  {
+    id: "work-crimson-crane",
+    filter: "Custom Paintings",
+    categoryLabel: "Custom Paintings",
+    title: "Crimson Crane & Sun Canvas",
+    src: "./checker/painting 1.webp",
+    alt: "Crimson Crane and Sun minimalist fine art canvas painting",
+    desc: "Serene hand-painted crane in flight against a luminous crimson sun, crafted on stretched gallery canvas.",
+    inRing: false
+  },
+  {
+    id: "work-botanical-lotus",
+    filter: "Wall Murals",
+    categoryLabel: "Wall Murals & Wall Art",
+    title: "Botanical Lotus & Foliate Mural",
+    src: "./checker/painting 2.webp",
+    alt: "Botanical lotus and foliate wall mural with layered organic leaves",
+    desc: "Lush hand-painted lotus blooms and cascading foliage designed to bring tranquil botanical depth to living spaces.",
+    inRing: false
+  },
+  {
+    id: "work-emerald-voyager",
+    filter: "Custom Paintings",
+    categoryLabel: "Custom Paintings",
+    title: "Emerald Voyager Surreal Canvas",
+    src: "./checker/painting 3.webp",
+    alt: "Emerald Voyager surrealist contemporary canvas painting",
+    desc: "Rich emerald-toned surrealist composition blending dreamlike figurative forms with expressive brushwork.",
+    inRing: false
+  },
+  {
+    id: "work-celestial-artist",
+    filter: "Custom Paintings",
+    categoryLabel: "Custom Paintings",
+    title: "Little Prince Celestial Artist",
+    src: "./checker/painting 5.webp",
+    alt: "Little Prince Celestial Artist whimsical storybook canvas painting",
+    desc: "Whimsical celestial-themed custom painting inspired by classic storybook wonder, tailored for nurseries and creative spaces.",
+    inRing: false
+  },
+  {
+    id: "work-heritage-skyline",
+    filter: "Interior Design",
+    categoryLabel: "Interior Design",
+    title: "Architectural Heritage Skyline",
+    src: "./checker/wall art 1.webp",
+    alt: "Architectural Heritage Skyline bespoke interior wall art",
+    desc: "Refined architectural silhouette mural celebrating timeless heritage landmarks for contemporary reception and lounge walls.",
+    inRing: false
+  },
+  {
+    id: "work-modernist-skyline",
+    filter: "Interior Design",
+    categoryLabel: "Interior Design",
+    title: "Modernist Lotus Skyline Art",
+    src: "./checker/wall art 2.webp",
+    alt: "Modernist Lotus Skyline interior wall art",
+    desc: "Clean modernist skyline composition paired with stylized lotus motifs for sleek corporate and residential interiors.",
+    inRing: false
+  },
+  {
+    id: "work-seize-moment",
+    filter: "Wall Murals",
+    categoryLabel: "Wall Murals & Wall Art",
+    title: "Seize The Moment Adventure Mural",
+    src: "./checker/wall art 3.webp",
+    alt: "Seize The Moment adventure-themed illustrated wall mural",
+    desc: "Dynamic illustrated adventure mural with bold typography, crafted to energize youth studios, cafes, and breakout spaces.",
+    inRing: false
+  },
+  {
+    id: "work-murugan-portrait",
+    filter: "Custom Paintings",
+    categoryLabel: "Custom Paintings",
+    title: "Joyful Murugan Divine Portrait",
+    src: "./checker/wall art 6.webp",
+    alt: "Joyful Murugan divine portrait custom painting",
+    desc: "Warm, radiant traditional-contemporary portrait of Lord Murugan, hand-painted with rich sacred detailing.",
+    inRing: false
+  },
+  {
+    id: "work-vibrant-mandala-mural",
+    filter: "Wall Murals",
+    categoryLabel: "Wall Murals & Wall Art",
+    title: "Vibrant Botanical Mandala Mural",
+    src: "./images/Screenshot 2026-12-22 121029.webp",
+    alt: "Vibrant hand-painted botanical mandala wall mural in crimson, ochre, and emerald",
+    desc: "Bold radial botanical mandala bursting with crimson petals, golden-ochre accents, and emerald leaves.",
+    inRing: false
+  },
+  {
+    id: "work-sacred-kolam-door",
+    filter: "Interior Design",
+    categoryLabel: "Interior Design",
+    title: "Sacred Shankha & Chakra Kolam",
+    src: "./images/Screenshot 2026-12-22 121704.webp",
+    alt: "Traditional white kolam motifs with sacred conch and chakra on a deep maroon door",
+    desc: "Hand-drawn traditional South Indian kolam borders framing sacred Shankha and Chakra motifs on a deep maroon panel.",
+    inRing: false
+  },
+  {
+    id: "work-koi-lotus-pond",
+    filter: "Custom Paintings",
+    categoryLabel: "Custom Paintings",
+    title: "Koi & Lotus Pond Canvas",
+    src: "./images/Screenshot 2026-12-22 121729.webp",
+    alt: "Hand-painted koi fish swimming among white lotus blooms in a deep cobalt pond",
+    desc: "Luminous acrylic canvas capturing three graceful koi gliding beneath sunlit white lotus blossoms.",
+    inRing: false
+  },
+  {
+    id: "work-mustang-autumn-drive",
+    filter: "Custom Paintings",
+    categoryLabel: "Custom Paintings",
+    title: "Blue Mustang Autumn Drive",
+    src: "./images/Screenshot 2026-12-22 121811.webp",
+    alt: "Dynamic painting of a blue Ford Mustang speeding through a golden autumn forest",
+    desc: "High-energy automotive canvas blending expressive motion-blurred autumn foliage with a sleek blue Mustang.",
+    inRing: false
+  },
+  {
+    id: "work-teal-stag-silhouette",
+    filter: "Wall Murals",
+    categoryLabel: "Wall Murals & Wall Art",
+    title: "Teal Woodland Stag Silhouette",
+    src: "./images/Screenshot 2026-12-22 121911.webp",
+    alt: "Crisp white stag, birds, and birch tree silhouette mural on a deep teal wall",
+    desc: "Minimalist woodland accent wall featuring a crisp white stag and songbirds beneath delicate birch branches.",
+    inRing: false
+  },
+  {
+    id: "work-crimson-peony-mural",
+    filter: "Wall Murals",
+    categoryLabel: "Wall Murals & Wall Art",
+    title: "Crimson Peony & Sage Mural",
+    src: "./images/Screenshot 2026-12-22 121933.webp",
+    alt: "Soft hand-painted crimson and coral peony blooms with sage leaves on a mist grey wall",
+    desc: "Romantic botanical wall mural layering coral-crimson peonies and muted sage foliage over a soft mist backdrop.",
+    inRing: false
+  },
+  {
+    id: "work-dream-events-glass",
+    filter: "Commercial",
+    categoryLabel: "Commercial",
+    title: "Dream Events Bridal Glass Mural",
+    src: "./images/Screenshot 2026-12-22 121951.webp",
+    alt: "Hand-painted bridal couple and floral typography on a glass storefront for Dream Events",
+    desc: "Custom storefront glass painting combining an illustrated wedding couple, floral corners, and bespoke brand lettering.",
+    inRing: false
+  },
+  {
+    id: "work-boba-cafe-mural",
+    filter: "Commercial",
+    categoryLabel: "Commercial",
+    title: "Boba & Cafe Character Mural",
+    src: "./images/Screenshot 2026-12-22 122053.webp",
+    alt: "Playful orange and charcoal boba tea character mural inside a cafe",
+    desc: "High-contrast tangerine and charcoal cafe feature wall featuring playful boba cup illustrations and mascots.",
+    inRing: false
+  },
+  {
+    id: "work-patterned-balloons",
+    filter: "Wall Murals",
+    categoryLabel: "Wall Murals & Wall Art",
+    title: "Patterned Balloon Bouquet Mural",
+    src: "./images/Screenshot 2026-12-22 122116.webp",
+    alt: "Whimsical bouquet of patterned balloons hand-painted on a lime green wall",
+    desc: "Eclectic hand-painted balloon cluster filled with geometric, floral, and doodle textures for creative spaces.",
+    inRing: false
+  },
+  {
+    id: "work-namma-chennai-doodle",
+    filter: "Commercial",
+    categoryLabel: "Commercial",
+    title: "Namma Chennai Heritage Doodle",
+    src: "./images/Screenshot 2026-12-22 122128.webp",
+    alt: "Monochrome hand-drawn Namma Chennai landmark doodle mural",
+    desc: "Detailed monochrome line-art mural celebrating Chennai's iconic temples, lighthouse, auto-rickshaws, and filter coffee.",
+    inRing: false
+  },
+  {
+    id: "work-cloud5-creative-wall",
+    filter: "Commercial",
+    categoryLabel: "Commercial",
+    title: "Cloud 5 Creative Studio Mural",
+    src: "./images/Screenshot 2026-12-22 122143.webp",
+    alt: "Music, cinema, dance, and art doodle mural for Cloud 5 creative studio",
+    desc: "Energetic performing-arts doodle mural uniting cinema reels, guitars, dancers, and 3D-lettered Cloud 5 branding.",
+    inRing: false
+  },
+  {
+    id: "work-golden-ridge-stairwell",
+    filter: "Wall Murals",
+    categoryLabel: "Wall Murals & Wall Art",
+    title: "Golden Ridge & Songbird Mural",
+    src: "./images/Screenshot 2026-12-22 122304.webp",
+    alt: "Tall stairwell mural with an orange sun, golden mountain peaks, pine valley, and perched bird",
+    desc: "Vertical stairwell landscape mural contrasting a glowing amber sun and pine valley with a silhouetted songbird.",
+    inRing: false
+  },
+  {
+    id: "work-princess-castle-nursery",
+    filter: "Interior Design",
+    categoryLabel: "Interior Design",
+    title: "Enchanted Castle Kids' Mural",
+    src: "./images/Screenshot 2026-12-22 122415.webp",
+    alt: "Custom storybook princesses and twilight castle mural in a child's bedroom",
+    desc: "Hand-painted storybook bedroom mural featuring a twilight castle and beloved princesses above the headboard.",
+    inRing: false
+  },
+  {
+    id: "work-crimson-sunset-pines",
+    filter: "Custom Paintings",
+    categoryLabel: "Custom Paintings",
+    title: "Crimson Sunset Pines Canvas",
+    src: "./images/Screenshot 2026-12-22 122429.webp",
+    alt: "Framed acrylic landscape painting of silhouetted pines against a crimson-orange mountain sunset",
+    desc: "Framed contemporary landscape painting contrasting silhouetted lakeside pines against a fiery crimson mountain sky.",
     inRing: false
   }
 ];
@@ -223,19 +480,34 @@ export const ARTVISION_CATEGORIES = [
 ];
 
 export const ARTVISION_COLLECTION = [
-  { id: "av-checker-crane-sun", title: "Crimson Crane & Sun Canvas", category: "Custom Paintings", src: "./checker/painting 1.png" },
-  { id: "av-checker-lotus-mural", title: "Botanical Lotus & Foliate Mural", category: "Wall Murals", src: "./checker/painting 2.png" },
-  { id: "av-checker-3d-horses", title: "3D Running Horses Bas-Relief", category: "Sculptures", src: "./checker/3d sculpture.png" },
-  { id: "av-checker-emerald-voyager", title: "Emerald Voyager Surreal Canvas", category: "Abstract Art", src: "./checker/painting 3.jpg" },
-  { id: "av-checker-chromatic-muse", title: "Chromatic Muse Portrait", category: "Abstract Art", src: "./checker/painting 4.png" },
-  { id: "av-checker-celestial-artist", title: "Little Prince Celestial Artist", category: "Custom Paintings", src: "./checker/painting 5.png" },
-  { id: "av-checker-skyline-1", title: "Architectural Heritage Skyline", category: "Interior Art", src: "./checker/wall art 1.png" },
-  { id: "av-checker-skyline-2", title: "Modernist Lotus Skyline Art", category: "Interior Art", src: "./checker/wall art 2.png" },
+  { id: "av-checker-crane-sun", title: "Crimson Crane & Sun Canvas", category: "Custom Paintings", src: "./checker/painting 1.webp" },
+  { id: "av-checker-lotus-mural", title: "Botanical Lotus & Foliate Mural", category: "Wall Murals", src: "./checker/painting 2.webp" },
+  { id: "av-checker-3d-horses", title: "3D Running Horses Bas-Relief", category: "Sculptures", src: "./checker/3d sculpture.webp" },
+  { id: "av-checker-emerald-voyager", title: "Emerald Voyager Surreal Canvas", category: "Abstract Art", src: "./checker/painting 3.webp" },
+  { id: "av-checker-chromatic-muse", title: "Chromatic Muse Portrait", category: "Abstract Art", src: "./checker/painting 4.webp" },
+  { id: "av-checker-celestial-artist", title: "Little Prince Celestial Artist", category: "Custom Paintings", src: "./checker/painting 5.webp" },
+  { id: "av-checker-skyline-1", title: "Architectural Heritage Skyline", category: "Interior Art", src: "./checker/wall art 1.webp" },
+  { id: "av-checker-skyline-2", title: "Modernist Lotus Skyline Art", category: "Interior Art", src: "./checker/wall art 2.webp" },
   { id: "av-checker-seize-moment", title: "Seize The Moment Adventure Mural", category: "Wall Murals", src: "./checker/wall art 3.webp" },
   { id: "av-checker-coffee-mural", title: "Artisan Coffee Typography Mural", category: "Wall Murals", src: "./checker/wall art 4.webp" },
-  { id: "av-checker-sacred-triptych", title: "Sacred Tree & Lotus Triptych", category: "Interior Art", src: "./checker/wall art 5.jpg" },
-  { id: "av-checker-murugan-portrait", title: "Joyful Murugan Divine Portrait", category: "Custom Paintings", src: "./checker/wall art 6.png" },
-  { id: "av-checker-moment-is-yours", title: "This Moment Is Yours Mural", category: "Wall Murals", src: "./checker/wall art 7.jpg" }
+  { id: "av-checker-sacred-triptych", title: "Sacred Tree & Lotus Triptych", category: "Interior Art", src: "./checker/wall art 5.webp" },
+  { id: "av-checker-murugan-portrait", title: "Joyful Murugan Divine Portrait", category: "Custom Paintings", src: "./checker/wall art 6.webp" },
+  { id: "av-checker-moment-is-yours", title: "This Moment Is Yours Mural", category: "Wall Murals", src: "./checker/wall art 7.webp" },
+  { id: "av-checker-beast-fitness", title: "Unleash the Beast Fitness Mural", category: "Wall Murals", src: "./checker/wall art 8.webp" },
+  { id: "av-vibrant-mandala", title: "Vibrant Botanical Mandala Mural", category: "Wall Murals", src: "./images/Screenshot 2026-12-22 121029.webp" },
+  { id: "av-sacred-kolam", title: "Sacred Shankha & Chakra Kolam", category: "Interior Art", src: "./images/Screenshot 2026-12-22 121704.webp" },
+  { id: "av-koi-lotus-pond", title: "Koi & Lotus Pond Canvas", category: "Custom Paintings", src: "./images/Screenshot 2026-12-22 121729.webp" },
+  { id: "av-mustang-drive", title: "Blue Mustang Autumn Drive", category: "Custom Paintings", src: "./images/Screenshot 2026-12-22 121811.webp" },
+  { id: "av-teal-stag", title: "Teal Woodland Stag Silhouette", category: "Wall Murals", src: "./images/Screenshot 2026-12-22 121911.webp" },
+  { id: "av-crimson-peony", title: "Crimson Peony & Sage Mural", category: "Wall Murals", src: "./images/Screenshot 2026-12-22 121933.webp" },
+  { id: "av-dream-events-glass", title: "Dream Events Bridal Glass Mural", category: "Interior Art", src: "./images/Screenshot 2026-12-22 121951.webp" },
+  { id: "av-boba-cafe-mural", title: "Boba & Cafe Character Mural", category: "Wall Murals", src: "./images/Screenshot 2026-12-22 122053.webp" },
+  { id: "av-patterned-balloons", title: "Patterned Balloon Bouquet Mural", category: "Wall Murals", src: "./images/Screenshot 2026-12-22 122116.webp" },
+  { id: "av-namma-chennai", title: "Namma Chennai Heritage Doodle", category: "Interior Art", src: "./images/Screenshot 2026-12-22 122128.webp" },
+  { id: "av-cloud5-creative", title: "Cloud 5 Creative Studio Mural", category: "Wall Murals", src: "./images/Screenshot 2026-12-22 122143.webp" },
+  { id: "av-golden-ridge", title: "Golden Ridge & Songbird Mural", category: "Wall Murals", src: "./images/Screenshot 2026-12-22 122304.webp" },
+  { id: "av-princess-castle", title: "Enchanted Castle Kids' Mural", category: "Interior Art", src: "./images/Screenshot 2026-12-22 122415.webp" },
+  { id: "av-crimson-sunset-pines", title: "Crimson Sunset Pines Canvas", category: "Custom Paintings", src: "./images/Screenshot 2026-12-22 122429.webp" }
 ];
 
 export const SERVICES_LIST = [
@@ -299,6 +571,34 @@ export const CLIENTS_LIST = [
   "BNI",
   "Artaxis",
   "Acspire"
+];
+
+export const CLIENT_LOGOS = [
+  { name: "11 Haven Street", monogram: "11H", category: "Hospitality", logo: "./images/11 Haven street.webp" },
+  { name: "Lalaji Memorial Omega International School", monogram: "LMO", category: "Education", logo: "./images/Omega international school.webp" },
+  { name: "Sri Sankara Global Academy", monogram: "SSG", category: "Education", logo: "./images/Sri sankara global academy.webp" },
+  { name: "The Asian School", monogram: "TAS", category: "Education", logo: "./images/the asian school.webp" },
+  { name: "Black Stone Fitness", monogram: "BSF", category: "Fitness", logo: "./images/Black stone fitness.webp" },
+  { name: "Swastik Cosmetology & Slimming Centre", monogram: "SC", category: "Wellness", logo: "./images/swastik cosmetology.webp" },
+  { name: "Squadron Officer School", monogram: "SOS", category: "Education", logo: "./images/squadron officer school.webp" },
+  { name: "S3 Travels", monogram: "S3", category: "Travel", logo: "./images/s3 travels.webp" },
+  { name: "Larsen & Toubro", monogram: "L&T", category: "Enterprise", logo: "./images/larsen and torso.webp" },
+  { name: "Grill & Chill Restaurant", monogram: "G&C", category: "Dining", logo: "./images/Grill and chill restaurant.webp" },
+  { name: "Green Terra", monogram: "GT", category: "Real Estate", logo: "./images/green terra.webp" },
+  { name: "Paxus Fitness Studio", monogram: "PF", category: "Fitness", logo: "./images/paxus fitness studio.webp" },
+  { name: "Cloud Five Munnar Hill Cottage", monogram: "CF", category: "Hospitality", logo: "./images/cloud five munnar hill cottage.webp" },
+  { name: "Dream Events", monogram: "DE", category: "Events", logo: "./images/Dream events.webp" },
+  { name: "Times of India", monogram: "TOI", category: "Media", logo: "./images/The Times of India.webp" },
+  { name: "Ortha One World", monogram: "OOW", category: "Corporate" },
+  { name: "11.11 Design Studio", monogram: "11", category: "Design" },
+  { name: "Sky Qube Interiors", monogram: "SQ", category: "Interiors" },
+  { name: "Taste Mark Cafe", monogram: "TM", category: "Cafe" },
+  { name: "Chennai Corporation", monogram: "GCC", category: "Government", logo: "./images/chennai corporation.webp" },
+  { name: "Chai King", monogram: "CK", category: "F&B", logo: "./images/chai kings.webp" },
+  { name: "Central Metro", monogram: "CM", category: "Public Transit", logo: "./images/chennai metro rail.webp" },
+  { name: "BNI", monogram: "BNI", category: "Network", logo: "./images/clients/bni.webp" },
+  { name: "Artaxis", monogram: "AX", category: "Architecture" },
+  { name: "Acspire", monogram: "AC", category: "Partner" }
 ];
 
 export const CHATBOT_QUICK_TOPICS = [

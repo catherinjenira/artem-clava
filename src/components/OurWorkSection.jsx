@@ -1,5 +1,8 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { GALLERY_CATEGORIES, PORTFOLIO_WORKS } from "../data/artemData";
+import Footer from "./Footer";
+
+const RING_SLOT_COUNT = 6;
 
 function normalizeSignedAngle(deg) {
   return (((deg % 360) + 540) % 360) - 180;
@@ -10,17 +13,25 @@ export default function OurWorkSection({
   expanded,
   onExpandedChange,
   activeFilter,
-  onFilterChange
+  onFilterChange,
+  onNavigate
 }) {
   const sectionRef = useRef(null);
   const tiltRef = useRef(null);
   const cardRefs = useRef([]);
 
-  const ringWorks = useMemo(() => PORTFOLIO_WORKS.filter((item) => item.inRing), []);
-  const stepAngle = 360 / ringWorks.length;
+  const ringCount = Math.min(RING_SLOT_COUNT, PORTFOLIO_WORKS.length);
+  const stepAngle = 360 / ringCount;
+
+  const [slotWorkIndices, setSlotWorkIndices] = useState(() =>
+    Array.from({ length: ringCount }, (_, i) => i)
+  );
+  const slotMapRef = useRef(Array.from({ length: ringCount }, (_, i) => i));
+  const nextCursorRef = useRef(ringCount % PORTFOLIO_WORKS.length);
+  const slotSwappedRef = useRef(Array.from({ length: ringCount }, () => false));
 
   const [frontStatus, setFrontStatus] = useState(
-    `${ringWorks[0].categoryLabel} — ${ringWorks[0].title}`
+    `${PORTFOLIO_WORKS[0].categoryLabel} — ${PORTFOLIO_WORKS[0].title}`
   );
   const [lightboxIndex, setLightboxIndex] = useState(null);
 
@@ -38,37 +49,68 @@ export default function OurWorkSection({
   const updateRingTransforms = useCallback(() => {
     if (expanded) return;
     const { rotation, radius } = animRef.current;
-    let frontIdx = 0;
+    const totalWorks = PORTFOLIO_WORKS.length;
+    let frontSlotIdx = 0;
     let smallestAbs = 999;
+    let didSwap = false;
 
-    ringWorks.forEach((work, index) => {
-      const cardEl = cardRefs.current[index];
-      const theta = index * stepAngle + rotation;
+    for (let slotIdx = 0; slotIdx < ringCount; slotIdx += 1) {
+      const cardEl = cardRefs.current[slotIdx];
+      const theta = slotIdx * stepAngle + rotation;
       const absAngle = Math.abs(normalizeSignedAngle(theta));
+
       if (absAngle < smallestAbs) {
         smallestAbs = absAngle;
-        frontIdx = index;
+        frontSlotIdx = slotIdx;
       }
+
+      // Swap artwork cleanly while this fixed frame passes out of sight behind the ring
+      if (totalWorks > ringCount) {
+        if (absAngle > 135 && !slotSwappedRef.current[slotIdx]) {
+          slotSwappedRef.current[slotIdx] = true;
+          const currentlyVisible = new Set(slotMapRef.current);
+          let nextIdx = nextCursorRef.current;
+          for (let tries = 0; tries < totalWorks; tries += 1) {
+            const candidate = (nextIdx + tries) % totalWorks;
+            if (!currentlyVisible.has(candidate)) {
+              nextIdx = candidate;
+              break;
+            }
+          }
+          if (nextIdx !== slotMapRef.current[slotIdx]) {
+            slotMapRef.current[slotIdx] = nextIdx;
+            nextCursorRef.current = (nextIdx + 1) % totalWorks;
+            didSwap = true;
+          }
+        } else if (absAngle < 100 && slotSwappedRef.current[slotIdx]) {
+          slotSwappedRef.current[slotIdx] = false;
+        }
+      }
+
       if (cardEl) {
         const rad = (theta * Math.PI) / 180;
         const x = Math.sin(rad) * radius;
         const z = (Math.cos(rad) - 1) * radius;
         cardEl.style.transform = `translate3d(${x.toFixed(2)}px, 0px, ${z.toFixed(2)}px) rotateY(${theta.toFixed(2)}deg)`;
       }
-    });
+    }
 
-    const frontWork = ringWorks[frontIdx];
+    if (didSwap) {
+      setSlotWorkIndices([...slotMapRef.current]);
+    }
+
+    const frontWork = PORTFOLIO_WORKS[slotMapRef.current[frontSlotIdx]];
     if (frontWork) {
       setFrontStatus(`${frontWork.categoryLabel} — ${frontWork.title}`);
     }
-  }, [expanded, ringWorks, stepAngle]);
+  }, [expanded, ringCount, stepAngle]);
 
   const computeGeometry = useCallback(() => {
     if (expanded) return;
     const cardW = tiltRef.current?.getBoundingClientRect().width || 300;
-    animRef.current.radius = Math.round((cardW * 1.48) / (2 * Math.tan(Math.PI / ringWorks.length)));
+    animRef.current.radius = Math.round((cardW * 1.48) / (2 * Math.tan(Math.PI / ringCount)));
     updateRingTransforms();
-  }, [expanded, ringWorks.length, updateRingTransforms]);
+  }, [expanded, ringCount, updateRingTransforms]);
 
   useEffect(() => {
     if (!expanded) {
@@ -204,7 +246,7 @@ export default function OurWorkSection({
         <div className="art-header" data-reveal>
           <div className="section-label">02 / Our Work</div>
           <h2 className="section-title" id="art-title">
-            Art for better spaces across India.
+            Curated murals and sculptural art across India.
           </h2>
           <p className="section-lead">
             Explore featured residential murals, 3D bas-reliefs, custom canvases, and hospitality installations—click any
@@ -260,59 +302,85 @@ export default function OurWorkSection({
           >
             <div className="art-cylinder-tilt" id="art-cylinder-tilt" ref={tiltRef}>
               <div className="art-gallery-track" id="art-gallery-track" role="list" aria-label="Selected Artem Clava artworks">
-                {PORTFOLIO_WORKS.map((work, idx) => {
-                  const isExtra = !work.inRing;
-                  const filteredOut = expanded && activeFilter !== "All" && work.filter !== activeFilter;
-                  const hiddenInShowcase = !expanded && isExtra;
-
-                  return (
-                    <article
-                      key={work.id}
-                      ref={(el) => {
-                        cardRefs.current[idx] = el;
-                      }}
-                      className={`art-card${isExtra ? " art-card--extra" : ""}${filteredOut ? " is-filtered-out" : ""}`}
-                      role="listitem"
-                      tabIndex={0}
-                      data-filter={work.filter}
-                      aria-hidden={filteredOut || hiddenInShowcase ? "true" : undefined}
-                      onClick={() => {
-                        if (animRef.current.dragMoved) return;
-                        openLightbox(idx);
-                      }}
-                      onKeyDown={(event) => {
-                        if (event.key === "Enter" || event.key === " ") {
-                          event.preventDefault();
-                          openLightbox(idx);
-                        }
-                      }}
-                    >
-                      <div className="art-card-face art-card-face--front">
-                        <div className="art-card-image">
-                          <img src={work.src} alt={work.alt} />
-                        </div>
-                        <div className="art-card-copy">
-                          <div className="art-card-category">{work.categoryLabel}</div>
-                          <h3>{work.title}</h3>
-                          <p>{work.desc}</p>
-                        </div>
-                      </div>
-
-                      {!isExtra && (
-                        <div className="art-card-face art-card-face--back" aria-hidden="true">
-                          <div className="art-card-image">
-                            <img src={work.src} alt={work.alt} />
+                {expanded
+                  ? PORTFOLIO_WORKS.map((work, idx) => {
+                      const filteredOut = activeFilter !== "All" && work.filter !== activeFilter;
+                      return (
+                        <article
+                          key={work.id}
+                          className={`art-card${filteredOut ? " is-filtered-out" : ""}`}
+                          role="listitem"
+                          tabIndex={0}
+                          data-filter={work.filter}
+                          aria-hidden={filteredOut ? "true" : undefined}
+                          onClick={() => openLightbox(idx)}
+                          onKeyDown={(event) => {
+                            if (event.key === "Enter" || event.key === " ") {
+                              event.preventDefault();
+                              openLightbox(idx);
+                            }
+                          }}
+                        >
+                          <div className="art-card-face art-card-face--front">
+                            <div className="art-card-image">
+                              <img src={work.src} alt={work.alt} loading="lazy" decoding="async" />
+                            </div>
+                            <div className="art-card-copy">
+                              <div className="art-card-category">{work.categoryLabel}</div>
+                              <h3>{work.title}</h3>
+                              <p>{work.desc}</p>
+                            </div>
                           </div>
-                          <div className="art-card-copy">
-                            <div className="art-card-category">{work.categoryLabel}</div>
-                            <h3>{work.title}</h3>
-                            <p>{work.desc}</p>
+                        </article>
+                      );
+                    })
+                  : slotWorkIndices.map((workIdx, slotIdx) => {
+                      const work = PORTFOLIO_WORKS[workIdx];
+                      return (
+                        <article
+                          key={`ring-slot-${slotIdx}`}
+                          ref={(el) => {
+                            cardRefs.current[slotIdx] = el;
+                          }}
+                          className="art-card"
+                          role="listitem"
+                          tabIndex={0}
+                          data-filter={work.filter}
+                          onClick={() => {
+                            if (animRef.current.dragMoved) return;
+                            openLightbox(workIdx);
+                          }}
+                          onKeyDown={(event) => {
+                            if (event.key === "Enter" || event.key === " ") {
+                              event.preventDefault();
+                              openLightbox(workIdx);
+                            }
+                          }}
+                        >
+                          <div className="art-card-face art-card-face--front">
+                            <div className="art-card-image">
+                              <img src={work.src} alt={work.alt} loading="lazy" decoding="async" />
+                            </div>
+                            <div className="art-card-copy">
+                              <div className="art-card-category">{work.categoryLabel}</div>
+                              <h3>{work.title}</h3>
+                              <p>{work.desc}</p>
+                            </div>
                           </div>
-                        </div>
-                      )}
-                    </article>
-                  );
-                })}
+
+                          <div className="art-card-face art-card-face--back" aria-hidden="true">
+                            <div className="art-card-image">
+                              <img src={work.src} alt={work.alt} loading="lazy" decoding="async" />
+                            </div>
+                            <div className="art-card-copy">
+                              <div className="art-card-category">{work.categoryLabel}</div>
+                              <h3>{work.title}</h3>
+                              <p>{work.desc}</p>
+                            </div>
+                          </div>
+                        </article>
+                      );
+                    })}
               </div>
             </div>
           </div>
@@ -356,6 +424,8 @@ export default function OurWorkSection({
           </div>
         </div>
       </div>
+
+      <Footer onNavigate={onNavigate} />
 
       <div
         className={`art-lightbox${activeLightboxWork ? " open" : ""}`}

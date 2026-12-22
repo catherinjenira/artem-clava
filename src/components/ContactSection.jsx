@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { submitQuote } from "../lib/api";
+import Footer from "./Footer";
 
 const CONTACT_MAIL_RECIPIENT = "artemclava0106@gmail.com";
 const WHATSAPP_NUMBER = "916383283731";
@@ -55,7 +56,7 @@ function triggerMailtoClient(mailtoUrl) {
   document.body.removeChild(link);
 }
 
-export default function ContactSection({ isActive }) {
+export default function ContactSection({ isActive, onNavigate }) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [topic, setTopic] = useState("Wall Murals & Wall Art");
@@ -221,9 +222,9 @@ export default function ContactSection({ isActive }) {
             </div>
 
             <div className="contact-seal">
-              <img src="./images/artem-clava-logo.png" alt="Artem Clava Logo" />
+              <img src="./images/artem-clava-logo.webp" alt="Artem Clava Logo" />
               <div className="contact-seal-meta">
-                Artem Clava (ARTEMClava) — Art for Better Spaces
+                Artem Clava (ARTEMClava) — Bespoke Art Studio
                 <br />
                 Luxury Art for Inspired Living
               </div>
@@ -237,7 +238,7 @@ export default function ContactSection({ isActive }) {
                   Project Brief
                 </div>
                 <h3 className="contact-card-title" style={{ marginBottom: 0 }}>
-                  Send Us a Message ✦
+                  Send Us a Message
                 </h3>
               </div>
               <svg className="illu-float" width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -365,7 +366,7 @@ export default function ContactSection({ isActive }) {
                   </span>
                   <div>
                     <div className="studio-coords">13°01&apos;13.3&quot;N 80°09&apos;21.1&quot;E</div>
-                    <div style={{ fontSize: "13px", color: "#f6efe2", marginTop: "2px" }}>Porur, Chennai, India</div>
+                    <div style={{ fontSize: "13px", color: "var(--cream)", marginTop: "2px" }}>Porur, Chennai, India</div>
                   </div>
                 </div>
                 <a
@@ -382,7 +383,7 @@ export default function ContactSection({ isActive }) {
 
             <div className="studio-schedule-rail">
               <div className="section-label" style={{ marginBottom: "6px" }}>
-                ✦ Find Our Studio ✦
+                Find Our Studio
               </div>
               <h3 className="studio-schedule-title">Visit Us in Porur</h3>
               <p className="studio-schedule-lead">
@@ -391,7 +392,7 @@ export default function ContactSection({ isActive }) {
 
               <div className="studio-schedule-block">
                 <div className="studio-schedule-subhead">Address</div>
-                <div style={{ fontSize: "13.5px", color: "#f6efe2" }}>Porur, Chennai, India</div>
+                <div style={{ fontSize: "13.5px", color: "var(--cream)" }}>Porur, Chennai, India</div>
                 <div style={{ fontSize: "11.5px", color: "var(--gold-light)", letterSpacing: "0.08em", marginTop: "2px" }}>
                   13°01&apos;13.3&quot;N 80°09&apos;21.1&quot;E
                 </div>
@@ -418,6 +419,8 @@ export default function ContactSection({ isActive }) {
           </div>
         </div>
       </div>
+
+      <Footer onNavigate={onNavigate} />
     </section>
   );
 }
